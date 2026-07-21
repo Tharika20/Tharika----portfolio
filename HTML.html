@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tharika K. — Data Analysis Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #0F1720;
+    --panel: #161F2B;
+    --panel-2: #1C2733;
+    --grid-line: rgba(180, 196, 200, 0.10);
+    --paper: #EDEDE6;
+    --gold: #D8AE55;
+    --teal: #5FAE9E;
+    --teal-dim: rgba(95,174,158,0.16);
+    --muted: #8996A3;
+    --danger-row: rgba(216,110,90,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  ::selection{ background: var(--gold); color: var(--ink); }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em; }
+
+  /* faint spreadsheet grid backdrop */
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 42px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, black 40%, transparent 85%);
+            mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, black 40%, transparent 85%);
+  }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background: rgba(15,23,32,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--grid-line);
+  }
+  .nav-wrap{
+    max-width:1100px; margin:0 auto; padding:18px 28px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .brand{ font-family:'Newsreader', serif; font-size:1.15rem; font-style:italic; }
+  .brand b{ font-style:normal; font-weight:600; }
+  nav ul{ list-style:none; display:flex; gap:28px; }
+  nav a{ font-size:0.85rem; color:var(--muted); transition:color .2s; }
+  nav a:hover{ color:var(--paper); }
+  .cell-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.7rem; color:var(--teal);
+    border:1px solid rgba(95,174,158,0.35); padding:2px 8px; border-radius:3px;
+  }
+
+  section{ position:relative; z-index:1; max-width:1100px; margin:0 auto; padding: 110px 28px; }
+
+  /* HERO */
+  .hero{ padding-top:90px; padding-bottom:70px; }
+  .hero-eyebrow{
+    display:flex; align-items:center; gap:10px; margin-bottom:26px;
+    color: var(--teal); font-size:0.78rem;
+  }
+  .hero-eyebrow .dot{ width:6px; height:6px; background:var(--teal); border-radius:50%; }
+  h1.headline{
+    font-family:'Newsreader', serif; font-weight:500;
+    font-size: clamp(2.4rem, 6vw, 4.6rem);
+    line-height:1.05; max-width:14ch; letter-spacing:-0.01em;
+  }
+  h1.headline em{ font-style:italic; color:var(--gold); font-weight:400; }
+  .hero-sub{
+    margin-top:28px; max-width:52ch; color:#C6CCD3; font-size:1.05rem;
+  }
+  .hero-meta{
+    margin-top:46px; display:grid; grid-template-columns:repeat(3, auto); gap:40px;
+  }
+  .hero-meta .k{ font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;}
+  .hero-meta .v{ font-family:'IBM Plex Mono', monospace; font-size:0.92rem; }
+
+  /* SHEET table used as signature element */
+  .sheet{
+    margin-top:64px; border:1px solid var(--grid-line); border-radius:6px; overflow:hidden;
+    background: var(--panel);
+  }
+  .sheet-bar{
+    display:flex; align-items:center; gap:8px; padding:10px 14px;
+    background: var(--panel-2); border-bottom:1px solid var(--grid-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--muted);
+  }
+  .sheet-bar .fx{ color:var(--teal); }
+  table.data{ width:100%; border-collapse:collapse; font-family:'IBM Plex Mono', monospace; font-size:0.82rem; }
+  table.data th{
+    text-align:left; padding:9px 14px; color:var(--muted); font-weight:500;
+    border-bottom:1px solid var(--grid-line); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em;
+  }
+  table.data td{ padding:11px 14px; border-bottom:1px solid var(--grid-line); color:#D7DCE1; }
+  table.data tr:last-child td{ border-bottom:none; }
+  table.data tr:hover td{ background: rgba(255,255,255,0.02); }
+  .cell-hi{ background: var(--teal-dim); color:var(--teal) !important; border-radius:2px; }
+  .bar{ display:inline-block; height:7px; background:linear-gradient(90deg, var(--teal), var(--gold)); border-radius:2px; vertical-align:middle; margin-left:8px;}
+
+  /* SECTION HEADERS */
+  .sec-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:48px; }
+  .sec-num{ font-family:'IBM Plex Mono', monospace; color:var(--teal); font-size:0.85rem; }
+  .sec-title{ font-family:'Newsreader', serif; font-size:2.1rem; font-weight:500; }
+  .sec-line{ flex:1; height:1px; background:var(--grid-line); }
+
+  /* ABOUT */
+  .about-grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap:60px; }
+  .about-grid p{ color:#C6CCD3; font-size:1rem; margin-bottom:18px; }
+  .stack-list{ display:flex; flex-direction:column; gap:0; border-top:1px solid var(--grid-line);}
+  .stack-row{
+    display:flex; justify-content:space-between; padding:14px 4px;
+    border-bottom:1px solid var(--grid-line); font-size:0.92rem;
+  }
+  .stack-row span:first-child{ color:var(--paper); }
+  .stack-row span:last-child{ color:var(--muted); font-family:'IBM Plex Mono', monospace; font-size:0.8rem; }
+
+  /* PROJECTS */
+  .proj-list{ display:flex; flex-direction:column; }
+  .proj-row{
+    display:grid; grid-template-columns: 90px 1fr 200px;
+    gap:24px; padding:30px 0; border-top:1px solid var(--grid-line);
+    align-items:start;
+  }
+  .proj-list .proj-row:last-child{ border-bottom:1px solid var(--grid-line); }
+  .proj-id{ font-family:'IBM Plex Mono', monospace; color:var(--muted); font-size:0.85rem; padding-top:4px;}
+  .proj-title{ font-family:'Newsreader', serif; font-size:1.5rem; font-weight:500; margin-bottom:10px; }
+  .proj-desc{ color:#C6CCD3; font-size:0.95rem; max-width:60ch; }
+  .proj-tags{ display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-start; padding-top:4px; }
+  .proj-tags span{
+    font-family:'IBM Plex Mono', monospace; font-size:0.7rem; color:var(--teal);
+    border:1px solid rgba(95,174,158,0.3); padding:3px 8px; border-radius:3px; white-space:nowrap;
+  }
+  .proj-row.mini .proj-id{ color: var(--gold); }
+
+  /* EDUCATION */
+  .edu-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 0; border-top:1px solid var(--grid-line);
+  }
+  .edu-row:last-child{ border-bottom:1px solid var(--grid-line); }
+  .edu-name{ font-size:1.02rem; }
+  .edu-inst{ color:var(--muted); font-size:0.85rem; margin-top:4px; }
+  .edu-year{ font-family:'IBM Plex Mono', monospace; color:var(--teal); font-size:0.82rem; }
+
+  /* CONTACT */
+  .contact-wrap{ text-align:center; padding-bottom:140px; }
+  .contact-wrap .sec-title{ margin:0 auto 20px; }
+  .contact-lede{ color:#C6CCD3; max-width:44ch; margin:0 auto 40px; }
+  .contact-links{ display:flex; justify-content:center; gap:18px; flex-wrap:wrap; }
+  .contact-links a{
+    font-family:'IBM Plex Mono', monospace; font-size:0.85rem;
+    border:1px solid var(--grid-line); padding:12px 22px; border-radius:4px;
+    transition: all .2s;
+  }
+  .contact-links a:hover{ border-color:var(--teal); color:var(--teal); background:var(--teal-dim); }
+  footer{
+    text-align:center; padding:30px; color:var(--muted); font-size:0.78rem;
+    border-top:1px solid var(--grid-line); font-family:'IBM Plex Mono', monospace;
+  }
+
+  @media (max-width:760px){
+    .about-grid{ grid-template-columns:1fr; gap:36px; }
+    .hero-meta{ grid-template-columns:1fr 1fr; gap:24px; }
+    .proj-row{ grid-template-columns:1fr; gap:10px; }
+    nav ul{ gap:16px; }
+    nav a{ font-size:0.75rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  [data-reveal]{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  [data-reveal].in{ opacity:1; transform:translateY(0); }
+
+  :focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">Tharika <b>K.</b></div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <span class="cell-tag mono">B2</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-eyebrow mono"><span class="dot"></span> CSE STUDENT · DATA ANALYSIS · COIMBATORE</div>
+    <h1 class="headline">Numbers don't <em>speak</em> until someone reads them.</h1>
+    <p class="hero-sub">I'm a Computer Science Engineering student who turns spreadsheets, logs, and raw datasets into charts and conclusions people can actually act on — with Python, SQL, and a working knowledge of what a stakeholder needs to see first.</p>
+
+    <div class="hero-meta">
+      <div><div class="k">Focus</div><div class="v">Data Analysis</div></div>
+      <div><div class="k">Tools</div><div class="v">Python · SQL · Excel</div></div>
+      <div><div class="k">Status</div><div class="v">2nd Year, Ongoing</div></div>
+    </div>
+
+    <div class="sheet" data-reveal>
+      <div class="sheet-bar"><span class="fx">fx</span> <span>=SKILLS!A1:B6</span></div>
+      <table class="data">
+        <thead><tr><th>Skill</th><th>Category</th><th>Proficiency</th></tr></thead>
+        <tbody>
+          <tr><td class="cell-hi">Python (Pandas, NumPy)</td><td>Programming</td><td><span class="bar" style="width:78px;"></span></td></tr>
+          <tr><td>SQL</td><td>Querying</td><td><span class="bar" style="width:52px;"></span></td></tr>
+          <tr><td>MS Excel — pivot tables, charts</td><td>Reporting</td><td><span class="bar" style="width:70px;"></span></td></tr>
+          <tr><td>Data Visualization</td><td>Analysis</td><td><span class="bar" style="width:64px;"></span></td></tr>
+          <tr><td>Statistics fundamentals</td><td>Analysis</td><td><span class="bar" style="width:48px;"></span></td></tr>
+          <tr><td>Git & GitHub</td><td>Version Control</td><td><span class="bar" style="width:58px;"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">About</h2><div class="sec-line"></div></div>
+    <div class="about-grid">
+      <div data-reveal>
+        <p>I'm currently in my second year of a B.E. in Computer Science Engineering at Nehru Institute of Engineering and Technology, with a growing focus on data analysis — the part of engineering where a dataset stops being noise and starts telling you something useful.</p>
+        <p>My interest sits at the intersection of programming and interpretation: I like writing the Python that cleans a messy dataset just as much as I like building the pivot table that makes the trend obvious to someone who has thirty seconds to look at it.</p>
+        <p>Alongside the analysis work, I've also built a couple of applied-AI projects — proof that I can take a real-world problem, however unstructured, and shape it into something that runs.</p>
+      </div>
+      <div data-reveal>
+        <div class="stack-list mono">
+          <div class="stack-row"><span>Python Programming</span><span>Certified</span></div>
+          <div class="stack-row"><span>C Programming</span><span>Certified</span></div>
+          <div class="stack-row"><span>Applied AI Mini Projects</span><span>Achievement</span></div>
+          <div class="stack-row"><span>Data Analysis</span><span>Active Learner</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Projects</h2><div class="sec-line"></div></div>
+    <div class="proj-list">
+
+      <div class="proj-row" data-reveal>
+        <div class="proj-id">P-01</div>
+        <div>
+          <div class="proj-title">Sales Data Analysis Dashboard</div>
+          <p class="proj-desc">Analyzed retail sales data in Excel, building pivot tables and charts to surface trends, top-performing products, and monthly KPIs at a glance.</p>
+        </div>
+        <div class="proj-tags"><span>Excel</span><span>Pivot Tables</span><span>KPIs</span></div>
+      </div>
+
+      <div class="proj-row" data-reveal>
+        <div class="proj-id">P-02</div>
+        <div>
+          <div class="proj-title">Student Performance Analysis</div>
+          <p class="proj-desc">Used Python (Pandas, Matplotlib) to clean and analyze academic performance data, visualizing trends across subjects and terms.</p>
+        </div>
+        <div class="proj-tags"><span>Python</span><span>Pandas</span><span>Matplotlib</span></div>
+      </div>
+
+      <div class="proj-row" data-reveal>
+        <div class="proj-id">P-03</div>
+        <div>
+          <div class="proj-title">Leaf Disease Detection AI</div>
+          <p class="proj-desc">Built an image-classification model to identify plant leaf diseases from photos, using a Python/ML pipeline to support early diagnosis for crop health.</p>
+        </div>
+        <div class="proj-tags"><span>Python</span><span>Image Classification</span><span>ML</span></div>
+      </div>
+
+      <div class="proj-row" data-reveal>
+        <div class="proj-id">P-04</div>
+        <div>
+          <div class="proj-title">AI Traffic Organisation System</div>
+          <p class="proj-desc">Designed a prototype for AI-assisted traffic signal management, using real-time vehicle density input to optimize signal timing and reduce congestion.</p>
+        </div>
+        <div class="proj-tags"><span>Prototype</span><span>Applied AI</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Education</h2><div class="sec-line"></div></div>
+    <div data-reveal>
+      <div class="edu-row">
+        <div><div class="edu-name">B.E. Computer Science Engineering</div><div class="edu-inst">Nehru Institute of Engineering and Technology</div></div>
+        <div class="edu-year">2nd Year — Ongoing</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-wrap">
+    <div class="sec-head" style="justify-content:center; flex-direction:column; align-items:center; gap:8px;">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Let's talk data</h2>
+    </div>
+    <p class="contact-lede">Open to internships and entry-level roles in data analysis — happy to walk through any of the projects above in more depth.</p>
+    <div class="contact-links">
+      <a href="mailto:tharika2007tharika@gmail.com">tharika2007tharika@gmail.com</a>
+      <a href="tel:7358995848">+91 73589 95848</a>
+      <a href="https://linkedin.com/in/tharika-k-62840542" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>COIMBATORE, TAMIL NADU · BUILT FROM ROWS AND COLUMNS</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
